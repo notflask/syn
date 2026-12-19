@@ -1,0 +1,31 @@
+# Beispiel für Caddy Reverse-Proxy mit automatischem HTTPS (Let's Encrypt)
+# Domain anpassen und OAuth-Callback-Parameter nicht protokollieren.
+
+syn.deine-domain.tld {
+    encode zstd gzip
+
+    log {
+        output file /var/log/caddy/syn-access.log {
+            roll_size 10mb
+            roll_keep 5
+        }
+        format filter {
+            wrap json
+            fields {
+                request>uri query {
+                    delete code
+                    delete state
+                }
+                request>headers>Authorization delete
+                request>headers>Cookie delete
+            }
+        }
+    }
+
+    reverse_proxy 127.0.0.1:8765 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+        flush_interval -1
+    }
+}

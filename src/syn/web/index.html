@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>SYN</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/graph.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main id="root"></main>
+  <div id="select-portal"></div>
+  <p id="notice" role="alert" aria-live="polite" hidden></p>
+
+  <dialog id="token-dialog" aria-labelledby="token-title">
+    <header class="dialog-head">
+      <h2 id="token-title">Neuer MCP-Schlüssel</h2>
+      <button class="light small icon-only" id="close" type="button" aria-label="Schließen">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <p>Jetzt kopieren und im Client als <code>Authorization: Bearer &lt;Schlüssel&gt;</code> hinterlegen. Dieser Schlüssel wird nur einmalig angezeigt.</p>
+    <code id="token" class="code-box"></code>
+    <div class="btn-row">
+      <button id="copy" type="button">Schlüssel kopieren</button>
+    </div>
+  </dialog>
+
+  <dialog id="folder-dialog" aria-labelledby="folder-title">
+    <header class="dialog-head">
+      <h2 id="folder-title">Google-Drive-Ordner auswählen</h2>
+      <button class="light small icon-only" id="folder-close" type="button" aria-label="Schließen">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <p id="folder-path" class="muted">Wird geladen …</p>
+    <div id="folder-list" class="list"></div>
+    <div class="btn-row">
+      <button id="folder-select-current" type="button">Aktuellen Ordner übernehmen</button>
+      <button class="light" id="folder-up" type="button">Eine Ebene höher</button>
+    </div>
+  </dialog>
+
+  <dialog id="item-dialog" class="dialog-reader" aria-labelledby="item-title">
+    <div class="dialog-top">
+      <header class="dialog-head">
+        <h2 id="item-title">Eintrag</h2>
+        <div class="dialog-actions">
+          <div class="mode-switch" role="group" aria-label="Darstellung">
+            <button type="button" class="mode-btn on" id="item-mode-md">Vorschau</button>
+            <button type="button" class="mode-btn" id="item-mode-raw">Rohdaten</button>
+          </div>
+          <button class="light small" id="item-copy" type="button" title="Inhalt als Markdown kopieren">Kopieren</button>
+          <button class="light small icon-only" id="item-close" type="button" aria-label="Schließen">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="item-meta" class="item-meta-pills"></div>
+      <div id="item-entities" class="chips" hidden></div>
+    </div>
+    <div class="dialog-scroll">
+      <div id="item-body" class="item-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "syn": {
+      "httpUrl": "https://DEINE-SYN-DOMAIN/mcp",
+      "headers": {
+        "Authorization": "Bearer DEIN_SYN_SCHLUESSEL"
+      }
+    }
+  }
+}

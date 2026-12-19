@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "syn": {
+      "type": "http",
+      "url": "https://DEINE-SYN-DOMAIN/mcp",
+      "headers": {
+        "Authorization": "Bearer DEIN_SYN_SCHLUESSEL"
+      }
+    }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "syn hook context --url https://DEINE-SYN-DOMAIN --space project"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "syn hook capture --url https://DEINE-SYN-DOMAIN --space project --source claude-code"
+          }
+        ]
+      }
+    ]
+  }
+}

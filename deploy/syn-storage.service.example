@@ -1,0 +1,16 @@
+[Unit]
+Description=SYN encrypted data
+Before=docker.service
+After=local-fs.target
+RequiresMountsFor=/var/lib/syn-private /etc/syn-storage
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+UMask=0077
+ExecStart=/usr/bin/gocryptfs -q -allow_other -passfile /etc/syn-storage/volume.key /var/lib/syn-private/cipher /var/lib/syn-private/open
+ExecStartPost=/usr/bin/mountpoint -q /var/lib/syn-private/open
+ExecStop=/usr/bin/umount /var/lib/syn-private/open
+
+[Install]
+WantedBy=multi-user.target

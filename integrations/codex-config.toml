@@ -1,0 +1,3 @@
+[mcp_servers.syn]
+url = "https://DEINE-SYN-DOMAIN/mcp"
+bearer_token_env_var = "SYN_TOKEN"
