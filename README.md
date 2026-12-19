@@ -1,16 +1,16 @@
-<h1><img src="./assets/syn.svg" alt="" width="64" align="absmiddle" /> SYN</h1>
+<h2><img src="./assets/syn.svg" alt="" width="40" align="absmiddle" />&nbsp;&nbsp;syn</h2>
 
-### Ein gemeinsames Gedächtnis für deine KI-Assistenten
+**Ein gemeinsames Gedächtnis für deine KI-Assistenten**
 
-Du planst ein Projekt mit ChatGPT und setzt es später mit Codex um. Über SYN kann Codex die gespeicherten Entscheidungen nachlesen. Du musst den Chat nicht kopieren.
+Du planst ein Projekt mit ChatGPT und setzt es später mit Codex um. Über syn kann Codex die gespeicherten Entscheidungen nachlesen. Du musst den Chat nicht kopieren.
 
-## So funktioniert’s
+### So funktioniert’s
 
 - Verbinde deine Assistenten über MCP mit deinem eigenen Server.
 - Lege pro Wissensbereich fest, wer lesen und schreiben darf.
 - Durchsuche Gespräche und Dokumente oder folge ihren Verbindungen auf der Wissenskarte.
 
-## Installation unter Linux
+### Installation unter Linux
 
 ```bash
 git clone https://github.com/notflask/syn.git
